@@ -53,7 +53,7 @@ static void usage(const char *argv0) {
            "                      chunk and an expert stage always have all of them)\n"
            "  --ctx N              sequence capacity: KV cache, indexer keys and\n"
            "                      recurrent state per request (default: the length\n"
-           "                      the checkpoint was trained for, 262144 here)\n"
+           "                      the checkpoint was trained for, 1048576 here)\n"
            "  --batch N            drive N sequences through one walk of the weights at\n"
            "                      once. Default 1: a request holds the engine and the\n"
            "                      next one waits for it. Above 1, N rows of decode read\n"
