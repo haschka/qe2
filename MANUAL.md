@@ -188,6 +188,11 @@ another service on this host, and `qe-serve` exits with `listen :8080: Address
 already in use` rather than joining it. `make demo` uses 8099 and prints a
 transcript of every route instead of asserting on it (`tools/demo_http.py`).
 
+`--host ADDR` chooses where it listens: `127.0.0.1`, `::1` (or `[::1]`), `localhost`, a LAN
+address, `0.0.0.0` for every IPv4 interface. Without it the server listens on every
+interface, IPv4 and IPv6. A name binds its first IPv4 address, else its first IPv6 one;
+the startup line says what was bound (`listening on 127.0.0.1:8099`).
+
 `--fuse SECONDS` arms a wall-clock deadline before anything reads the
 checkpoint; the deadline has to cover the one-time 56 GiB load, so it is counted
 in minutes. `SIGINT`/`SIGTERM` close the listener immediately, and the request in
